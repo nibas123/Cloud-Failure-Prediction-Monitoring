@@ -4,7 +4,7 @@
 
 export const state = {
   activePage: "overview",
-  environment: "local",
+  environment: "demo",
   monitoringEnabled: true,
   samplingIntervalSec: 3,
   overviewRange: "1h",

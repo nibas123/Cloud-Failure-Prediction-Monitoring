@@ -156,6 +156,44 @@ class TelemetryEngine:
                     }
                 )
         self.storage.append_telemetry(rows)
+        if not self.storage.get_events(environment="demo", limit=1):
+            baseline_events = [
+                {
+                    "event_id": f"EVT-{uuid.uuid4().hex[:8].upper()}",
+                    "timestamp": (now - timedelta(minutes=12)).isoformat(timespec="seconds"),
+                    "environment": "demo",
+                    "host_id": "prod-api-01",
+                    "service": "API Gateway Cluster",
+                    "severity": "Low",
+                    "source": "demo_telemetry",
+                    "title": "Cluster baseline verified",
+                    "description": "All 5 demo cluster nodes operating within nominal latency and throughput envelopes.",
+                },
+                {
+                    "event_id": f"EVT-{uuid.uuid4().hex[:8].upper()}",
+                    "timestamp": (now - timedelta(minutes=6)).isoformat(timespec="seconds"),
+                    "environment": "demo",
+                    "host_id": "prod-db-01",
+                    "service": "PostgreSQL Primary",
+                    "severity": "Low",
+                    "source": "demo_telemetry",
+                    "title": "Isolation Forest baseline calibrated",
+                    "description": "Unsupervised novelty detector synchronized against normal operating telemetry window.",
+                },
+                {
+                    "event_id": f"EVT-{uuid.uuid4().hex[:8].upper()}",
+                    "timestamp": (now - timedelta(minutes=2)).isoformat(timespec="seconds"),
+                    "environment": "demo",
+                    "host_id": "worker-ml-01",
+                    "service": "Inference Worker Pool",
+                    "severity": "Low",
+                    "source": "demo_telemetry",
+                    "title": "30-minute failure forecast active",
+                    "description": "RandomForest risk predictor active across CPU, memory, disk I/O, network latency, and error streams.",
+                },
+            ]
+            for ev in baseline_events:
+                self.storage.append_event(ev)
 
     @staticmethod
     def _host_baselines(host: Dict[str, Any]) -> Dict[str, float]:

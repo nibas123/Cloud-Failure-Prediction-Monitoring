@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import socket
 from pathlib import Path
 from typing import Dict, List
@@ -244,7 +245,7 @@ FAILURE_SCENARIOS: Dict[str, Dict] = {
 }
 
 DEFAULT_SETTINGS = {
-    "environment": "local",
+    "environment": os.getenv("PULSE_DEFAULT_ENV", "demo"),
     "sampling_interval_sec": 3,
     "monitoring_enabled": True,
     "anomaly_contamination": 0.06,

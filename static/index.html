@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PULSE // Infrastructure Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/layout.css" />
+  <link rel="stylesheet" href="/static/css/components.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Fixed Left Navigation Rail -->
+    <aside class="nav-rail" id="navRail" aria-label="Primary Navigation">
+      <div class="rail-brand">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">PULSE</span>
+            <span class="brand-sub">INFRA INTELLIGENCE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail-section-label">Operations Console</div>
+      <nav class="rail-nav" id="railNav">
+        <button class="nav-item active" data-page="overview" type="button">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Overview</span>
+          </span>
+        </button>
+        <button class="nav-item" data-page="live-monitoring" type="button">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Live Monitoring</span>
+          </span>
+          <span class="nav-badge" id="navMonStatus">ON</span>
+        </button>
+        <button class="nav-item" data-page="failure-prediction" type="button">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Failure Prediction</span>
+          </span>
+          <span class="nav-badge" id="navRiskBadge">LOW</span>
+        </button>
+        <button class="nav-item" data-page="anomaly-detection" type="button">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Anomaly Detection</span>
+          </span>
+          <span class="nav-badge" id="navAnomCount">0</span>
+        </button>
+
+        <div class="rail-section-label" style="padding-left:8px;">Resilience &amp; Audit</div>
+
+        <button class="nav-item" data-page="failure-simulator" type="button">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Failure Simulator</span>
+          </span>
+          <span class="nav-badge" id="navSimCount">0</span>
+        </button>
+        <button class="nav-item" data-page="prediction-history" type="button">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Prediction History</span>
+          </span>
+        </button>
+        <button class="nav-item" data-page="model-performance" type="button">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Model Performance</span>
+          </span>
+        </button>
+        <button class="nav-item" data-page="settings" type="button">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="env-pill">
+          <span id="railEnvLabel">LOCAL ENVIRONMENT</span>
+          <span class="env-dot" id="railEnvDot" aria-hidden="true"></span>
+        </div>
+        <div class="rail-user">
+          <div class="user-avatar" aria-hidden="true">SR</div>
+          <div class="user-meta">
+            <span class="user-name">SRE Operator</span>
+            <span class="user-role">M.Tech Resilience Lab</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="breadcrumb-cluster">
+            <span>PULSE</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current" id="topbarPageTitle">Infrastructure Overview</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-indicator" id="topbarSystemStatus" title="Telemetry collector & ML inference status">
+            <span class="status-pulse" id="topbarStatusPulse"></span>
+            <span id="topbarStatusText">SYSTEM NOMINAL</span>
+          </div>
+          <div class="topbar-clock" id="topbarClock" aria-live="polite">--:--:--</div>
+        </div>
+      </header>
+
+      <main class="workspace" id="workspaceRoot">
+        <!-- Rendered dynamically per active page -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Detail Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="detail-drawer" id="detailDrawer" aria-hidden="true" aria-label="Inspection Drawer">
+    <div class="drawer-header">
+      <div>
+        <div class="mono" style="font-size:10.5px; color:var(--text-muted);" id="drawerEyebrow">INSPECTION</div>
+        <h2 style="margin:2px 0 0; font-size:15px;" id="drawerTitle">Details</h2>
+      </div>
+      <button class="btn btn-sm" id="drawerCloseBtn" type="button">Close</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div id="toastHost" aria-live="polite"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
